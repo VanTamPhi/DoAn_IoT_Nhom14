@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Nhom 14 - Canh bao BLE Beacon",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 40, "left": 100, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -40, "left": 20, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 10, "left": 20, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buz1", "top": 80, "left": -20, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_wifi", "top": 200, "left": 20, "attrs": { "color": "blue", "label": "Rot Wi-Fi" } },
+    { "type": "wokwi-pushbutton", "id": "btn_mqtt", "top": 280, "left": 20, "attrs": { "color": "yellow", "label": "Rot MQTT" } },
+    { "type": "wokwi-pushbutton", "id": "btn_weak", "top": 200, "left": -90, "attrs": { "color": "red", "label": "RSSI Yeu" } },
+    { "type": "wokwi-pushbutton", "id": "btn_lost", "top": 280, "left": -90, "attrs": { "color": "orange", "label": "Mat Song" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "led1:C", "black", [ "v-10", "h-70" ] ],
+    [ "esp:D26", "r1:1", "green", [ "v0", "h-60" ] ],
+    [ "r1:2", "led1:A", "green", [ "v-10" ] ],
+    [ "esp:D27", "buz1:2", "orange", [ "v0", "h-100" ] ],
+    [ "esp:GND.2", "buz1:1", "black", [ "v10", "h-100" ] ],
+    [ "esp:D25", "btn_wifi:2.l", "blue", [ "v0", "h-50" ] ],
+    [ "btn_wifi:1.l", "esp:GND.2", "black", [ "v20", "h80" ] ],
+    [ "esp:D33", "btn_mqtt:2.l", "gold", [ "v0", "h-50" ] ],
+    [ "btn_mqtt:1.l", "esp:GND.2", "black", [ "v-20", "h80" ] ],
+    [ "esp:D32", "btn_weak:2.l", "red", [ "v0", "h-140" ] ],
+    [ "btn_weak:1.l", "esp:GND.2", "black", [ "v30", "h170" ] ],
+    [ "esp:D14", "btn_lost:2.l", "orange", [ "v0", "h-140" ] ],
+    [ "btn_lost:1.l", "esp:GND.2", "black", [ "v-30", "h170" ] ]
+  ],
+  "dependencies": {}
+}
